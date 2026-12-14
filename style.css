@@ -1,0 +1,108 @@
+:root {
+  --u: calc(100vw / 1055);      /* 1 unit = 1px pada desain asli */
+  --cream: #ece3d3;
+  --sage: #9da892;
+  --clay: #bb7555;
+  --ink: #1d1a15;
+  --nav: calc(85 * var(--u));
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; overflow-y: scroll; }
+body { background: var(--cream); color: var(--ink); font-family: Inter, Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+
+/* Navbar */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  height: var(--nav);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  padding: 0 calc(70 * var(--u)) 0 calc(85 * var(--u));
+  background: var(--cream);
+  border-bottom: 1px solid #d5ccbd;
+  font-size: calc(10 * var(--u));
+}
+.logo { font: calc(29 * var(--u)) Newsreader, Georgia, serif; }
+.brands { justify-self: end; padding: 0 calc(16* var(--u) 0 calc(85 * var))}
+.icons img {
+display: flex;
+width: calc(80 * var(--u));
+height: calc(70 * var(--u));
+object-fit: cover;
+}
+
+/* Konten */
+main {
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100vh;                 /* memberi ruang gulir */
+  padding: calc(4 * var(--u)) 0 calc(120 * var(--u)) calc(85 * var(--u));
+}
+main::before {                       /* blok hijau */
+  content: ""; position: absolute; z-index: -2;
+  top: 0; bottom: 0; right: 0; width: calc(189 * var(--u));
+  background: var(--sage);
+}
+main::after {                        /* lingkaran terakota */
+  content: ""; position: absolute; z-index: -1;
+  top: calc(318 * var(--u)); left: calc(691 * var(--u));
+  width: calc(189 * var(--u)); aspect-ratio: 1;
+  border-radius: 50%; background: var(--clay);
+}
+h1 {
+  font: 400 calc(49 * var(--u))/1.15 Newsreader, Georgia, serif;
+  white-space: nowrap;
+  scroll-margin-top: var(--nav);     /* jangkar tidak tertutup navbar */
+}
+.intro {
+  width: calc(400 * var(--u));
+  font-size: calc(16 * var(--u)); line-height: 1.36;
+  margin-top: calc(4 * var(--u));
+}
+.grid {
+  display: grid; align-items: end;
+  grid-template-columns: calc(377 * var(--u)) calc(256 * var(--u)) calc(213 * var(--u));
+  margin-top: calc(19 * var(--u));
+}
+.textiles { margin-left: calc(24 * var(--u)); }
+.wellness { margin-left: calc(53 * var(--u)); }
+.card img { display: block; width: 100%; object-fit: cover; }
+.ceramics img { aspect-ratio: 377 / 239; }
+.textiles img {                      /* potret -> lanskap */
+  width: calc(256 * var(--u)); aspect-ratio: 3 / 2; object-position: center 65%;
+}
+.wellness img { aspect-ratio: 212 / 201; }
+.card h2 { font-weight: 400; font-size: calc(19 * var(--u)); margin-top: calc(13 * var(--u)); white-space: nowrap; }
+.card a { display: inline-block; font-size: calc(16 * var(--u)); margin-top: calc(6 * var(--u)); }
+
+/* Animasi muncul dari bawah ke atas */
+.js .reveal {
+  opacity: 0; translate: 0 40px;
+  transition: opacity .8s ease, translate .8s ease;
+}
+.js .reveal.show { opacity: 1; translate: 0 0; }
+
+/* Ponsel: satu kolom */
+@media (max-width: 700px) {
+  :root { --nav: 64px; }
+  .nav { padding: 0 20px; font-size: 16px; }
+  .logo { font-size: 26px; }
+  .icons img { width: 52px; height: 46px; }
+  main { padding: 16px 20px 80px; }
+  main::before, main::after { display: none; }
+  h1 { font-size: 36px; white-space: normal; }
+  .intro { width: auto; font-size: 16px; margin-top: 8px; }
+  .grid { grid-template-columns: 1fr; row-gap: 40px; margin-top: 24px; }
+  .textiles, .wellness { margin-left: 0; }
+  .card img, .textiles img { width: 100%; aspect-ratio: 3 / 2; }
+  .card h2 { font-size: 19px; margin-top: 12px; }
+  .card a { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; translate: none; transition: none; }
+}
+
+.grid + .grid { margin-top: calc(60 * var(--u)); }
+
+@media (max-width: 700px) {
+  .grid + .grid { margin-top: 40px; }
+}
